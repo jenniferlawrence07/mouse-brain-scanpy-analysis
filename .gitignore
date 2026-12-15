@@ -1,0 +1,13 @@
+# Single-cell RNA-seq datasets and intermediate files
+data/
+results/*.h5ad
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Mac files
+.DS_Store
