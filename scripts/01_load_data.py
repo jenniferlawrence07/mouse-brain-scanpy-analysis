@@ -11,4 +11,3 @@ print(adata.var.columns)
 print(adata.obs.columns)
 print(adata.obs.head())
 print(adata.var.head())
-
