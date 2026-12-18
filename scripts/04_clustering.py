@@ -1,9 +1,9 @@
 import scanpy as sc
 
-adata = sc.read_h5ad("data/WMB-10XMulti-raw.h5ad")
+adata = sc.read_h5ad("results/adata_preprocessed.h5ad")
 
 #Neighborhood graph and clustering
-sc.pp.neighbors(adata)
+sc.pp.neighbors(adata, n_pcs=20, use_rep="X_pca") #can use variance plot to help determine number of PCs to use
 sc.tl.umap(adata)
 
 sc.pl.umap(
@@ -23,7 +23,7 @@ sc.pl.umap(adata, color=["leiden"])
 #Reassess quality of clusters by plotting QC metrics on UMAP
 sc.pl.umap(
     adata,
-    color=["leiden", "predicted_doublet", "doublet_score"],
+    color=["library_label", "leiden"],
     # increase horizontal space between panels
     wspace=0.5,
     size=3,
@@ -31,7 +31,10 @@ sc.pl.umap(
 
 sc.pl.umap(
     adata,
-    color=["leiden", "log1p_total_counts", "pct_counts_mt", "log1p_n_genes_by_counts"],
+    color=["leiden", "library_label", "n_genes_by_counts", "total_counts"],
     wspace=0.5,
     ncols=2,
 )
+
+adata.write_h5ad("results/adata_clustered.h5ad")
+

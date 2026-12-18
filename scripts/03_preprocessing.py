@@ -1,6 +1,6 @@
 import scanpy as sc
 
-adata = sc.read_h5ad("data/WMB-10XMulti-raw.h5ad")
+adata = sc.read_h5ad("results/adata_qc.h5ad")
 
 #Doublet detection using scrublet
 #sc.pp.scrublet(adata, batch_key="sample")
