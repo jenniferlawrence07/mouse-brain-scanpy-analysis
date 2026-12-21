@@ -10,7 +10,7 @@ sc.tl.rank_genes_groups(
 )
 sc.pl.rank_genes_groups_dotplot(
     adata,
-    n_genes=5,
+    n_genes=3,
     gene_symbols="gene_symbol",
     standard_scale="var",
 )
