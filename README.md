@@ -276,7 +276,6 @@ The workflow has been executed during project development, although end-to-end r
 - This project is an exploratory reanalysis of a previously curated mouse-brain dataset.
 - Anatomical divisions are unevenly represented.
 - Biological and library-associated sources of transcriptional variation have not been independently separated.
-- Gene-symbol-based QC masks should be verified to ensure mitochondrial, ribosomal, and hemoglobin metrics are calculated using the appropriate gene identifiers.
 - Cluster-associated marker rankings are descriptive and do not represent independent validation of the clustering.
 - Reference-informed annotations reflect the predominant Allen subclass within each Leiden cluster and may not represent every individual cell.
 - Agreement with the Allen taxonomy supports biological interpretation but does not constitute independent experimental validation.
