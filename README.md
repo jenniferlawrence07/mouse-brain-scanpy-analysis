@@ -46,7 +46,7 @@ Anatomical representation is uneven across the dataset and should not be interpr
 - Calculated cell-level and gene-level quality-control metrics.
 - Examined total counts, detected genes, and mitochondrial, ribosomal, and hemoglobin-associated expression.
 - Visualized QC metrics using violin plots and scatter plots.
-- Applied cell and gene filtering.
+- Applied gene filtering; excluded cell, it was unesscary for this dataset following QC. 
 
 Supporting QC visualizations are available in the [figures directory](figures/).
 
