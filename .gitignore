@@ -11,3 +11,14 @@ __pycache__/
 
 # Mac files
 .DS_Store
+# Raw data and downloaded Allen reference files
+data/
+
+# Large intermediate AnnData files
+results/*.h5ad
+
+# Python and macOS files
+__pycache__/
+*.pyc
+.DS_Store
+notebooks/

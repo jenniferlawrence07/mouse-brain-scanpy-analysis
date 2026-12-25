@@ -16,3 +16,9 @@ runpy.run_path("scripts/04_clustering.py")
 
 # 5. Cell-type annotation
 runpy.run_path("scripts/05_cell_annotation.py")
+
+# 6. Provisional cell-type annotation
+runpy.run_path("scripts/06_final_annotation.py")
+
+# 7. Allen reference taxonomy comparison
+runpy.run_path("scripts/07_allen_reference_comparison.py")

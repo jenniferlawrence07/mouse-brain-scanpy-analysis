@@ -1,41 +1,62 @@
 import scanpy as sc
 
-adata = sc.read_h5ad("results/adata_qc.h5ad")
+sc.settings.figdir = "figures"
 
-#Doublet detection using scrublet
-#sc.pp.scrublet(adata, batch_key="sample")
+adata = sc.read_h5ad("results/adata_qc.h5ad")
 
 #Normalization and log transformation
 
-# Saving count data
+#Preserve unnormalized counts
 adata.layers["counts"] = adata.X.copy()
-# Normalizing to median total counts
+
+#Normalize to median total counts
 sc.pp.normalize_total(adata)
-# Logarithmize the data
+
+#Log transformation
 sc.pp.log1p(adata)
 
-#Feature selection and scaling
-# Identify highly variable genes
+#Feature selection
 sc.pp.highly_variable_genes(adata, n_top_genes=2000)
-sc.pl.highly_variable_genes(adata)
 
-#Dimensionality reduction and clustering
-sc.tl.pca(adata)
-
-#Test for the number of PCs to use
-sc.pl.pca_variance_ratio(adata, n_pcs=50, log=True)
-
-#Plot PCA
-sc.pl.pca(
+sc.pl.highly_variable_genes(
     adata,
-    color=["library_label", "library_label"],
-    dimensions=[(0, 1), (2, 3)],
-    ncols=2,
-    size=2,
+    show=False,
+    save="_highly_variable_genes.png",
 )
 
-print(adata.obs["library_label"].value_counts())
-
+#Dimensionality reduction
 sc.tl.pca(adata)
 
+#Examine variance explained by principal components
+sc.pl.pca_variance_ratio(
+    adata,
+    n_pcs=50,
+    log=True,
+    show=False,
+    save="_.png",
+)
+
+#Examine PCA by sequencing library
+sc.pl.pca(
+    adata,
+    color="library_label",
+    size=12,
+    legend_fontsize=6,
+    show=False,
+    save="_library_label.png",
+)
+
+#Examine PCA by anatomical division
+sc.pl.pca(
+    adata,
+    color="anatomical_division_label",
+    size=12,
+    show=False,
+    save="_anatomical_division.png",
+)
+
+#Examine the number of nuclei per sequencing library
+print(adata.obs["library_label"].value_counts())
+
+#Save preprocessed AnnData object
 adata.write_h5ad("results/adata_preprocessed.h5ad")
