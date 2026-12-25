@@ -205,15 +205,12 @@ mouse-brain-scanpy-analysis/
 │   ├── 06_final_annotation.py
 │   ├── 07_allen_reference_comparison.py
 │   └── run_all.py
-├── notebooks/
 ├── figures/
 ├── results/
 ├── environment.yml
 ├── .gitignore
 └── README.md
 ```
-
-The exploratory notebook documents intermediate analysis and visualization, while the numbered Python scripts organize the primary analytical workflow.
 
 The `figures/` directory contains QC, dimensionality reduction, clustering, marker expression, and annotation visualizations.
 
